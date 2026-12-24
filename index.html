@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>A Love Letter to Ahmara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--paper:#e9e5df;--muted:#aaa39c;--line:rgba(235,230,222,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:'DM Sans',sans-serif;font-weight:300;letter-spacing:.02em;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:300}
+.eyebrow{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:#aaa39c}
+#intro{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;position:relative;background:radial-gradient(ellipse at 50% 48%,#292625 0%,#151414 42%,#090909 100%)}
+#intro:after,.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.intro-inner{position:relative;z-index:1;max-width:680px;animation:rise 1.5s ease both}
+.intro-inner .eyebrow{margin-bottom:32px}
+.intro-title{font-size:clamp(48px,10vw,100px);line-height:.9;margin:0 0 24px;letter-spacing:-.035em}
+.intro-sub{font-size:12px;color:#b9b1aa;letter-spacing:.12em;margin-bottom:42px}
+.pill{border:1px solid rgba(235,230,222,.45);background:transparent;padding:14px 25px;border-radius:40px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:.35s}
+.pill:hover{background:var(--paper);color:#111;border-color:var(--paper)}
+.hero{min-height:90svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 24px;position:relative;background:radial-gradient(ellipse at 50% 40%,#373130 0%,#191616 42%,#090909 100%)}
+.hero-content{position:relative;z-index:1;max-width:780px}
+.hero h1{font-size:clamp(64px,13vw,140px);line-height:.78;letter-spacing:-.055em;margin:28px 0}
+.hero .date{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#c2b9b0;margin-top:35px}
+.hero .dedication{font-size:12px;color:#aaa39c;letter-spacing:.1em}
+section{padding:110px 24px;max-width:980px;margin:auto}
+.section-head{text-align:center;margin-bottom:54px}
+.section-head h2{font-size:clamp(38px,7vw,66px);font-weight:300;margin:14px 0 0;line-height:1}
+.section-head p{font-size:11px;color:var(--muted);letter-spacing:.1em;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{min-height:190px;border:1px solid var(--line);padding:24px 20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:.4s;position:relative;overflow:hidden}
+.card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px)}
+.card .num{font-size:9px;color:#8d8580;letter-spacing:.2em}
+.card .front{font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.05}
+.card .back{font-size:11px;line-height:1.8;color:#c8c1ba;display:none;margin-top:18px}
+.card.open .back{display:block}
+.card.open .front{font-size:21px}
+.card .hint{font-size:8px;text-transform:uppercase;letter-spacing:.2em;color:#827b75;margin-top:16px}
+.letter-section{max-width:760px}
+.envelope-wrap{display:flex;justify-content:center;margin:45px auto 0}
+.envelope{width:min(360px,88vw);height:220px;position:relative;cursor:pointer;perspective:900px}
+.env-body{position:absolute;inset:0;background:#c8c0b7;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);box-shadow:0 15px 50px #000}
+.env-flap{position:absolute;inset:0;background:#ded7ce;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:3}
+.env-front{position:absolute;inset:0;background:linear-gradient(35deg,#b8afa5 50%,transparent 50%),linear-gradient(-35deg,#d1c9c0 50%,transparent 50%);clip-path:polygon(0 100%,50% 42%,100% 100%);z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);width:35px;height:35px;border-radius:50%;background:#5a4544;color:#e8ded4;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:17px}
+.envelope.opened .env-flap{transform:rotateX(180deg);z-index:1}
+.letter{max-width:650px;margin:36px auto 0;padding:0 10px;display:none;animation:rise .8s ease both}
+.letter.visible{display:block}
+.letter .salute{font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:24px}
+.letter p{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,3vw,23px);line-height:1.65;color:#d2cbc3;margin:0 0 19px}
+.letter .sign{font-size:27px;margin-top:30px}
+.last{padding-bottom:130px;text-align:center}
+.cake-area{margin:45px auto 30px;position:relative;width:220px;height:170px}
+.cake{position:absolute;bottom:12px;left:25px;width:170px;height:78px;border-radius:8px 8px 15px 15px;background:linear-gradient(#e8e0d7 0 18%,#9e9188 18% 23%,#d4c9bf 23%);box-shadow:0 15px 30px #0008}
+.cake:before{content:"";position:absolute;top:-15px;left:0;width:100%;height:30px;border-radius:50%;background:#eee7df}
+.cake:after{content:"";position:absolute;top:4px;left:0;width:100%;height:17px;border-radius:50%;border-bottom:2px solid #a8998f}
+.candle{position:absolute;bottom:88px;width:5px;height:36px;background:repeating-linear-gradient(0deg,#e8e0d7 0 6px,#9b7772 6px 10px);z-index:2;border-radius:2px}
+.candle:nth-child(1){left:80px}.candle:nth-child(2){left:108px;height:43px}.candle:nth-child(3){left:136px}
+.flame{position:absolute;top:-17px;left:-3px;width:11px;height:17px;background:#e9c69a;border-radius:70% 30% 60% 40%;transform:rotate(45deg);box-shadow:0 0 18px #e8bd83;animation:flicker .8s infinite alternate}
+.cake-area.blown .flame{display:none}
+.final-line{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:35px auto 16px;max-width:650px}
+.footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:#77706b;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.music{position:fixed;right:18px;bottom:18px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;background:#171515dd;backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;font-size:16px}
+.music-note{position:fixed;right:76px;bottom:31px;z-index:20;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#b4aca5;opacity:.8}
+#spotify{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+.hidden{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flicker{from{transform:rotate(42deg) scale(.9);opacity:.8}to{transform:rotate(50deg) scale(1.1);opacity:1}}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.card{min-height:170px;padding:19px 16px}.card .front{font-size:24px}section{padding:85px 20px}.hero{min-height:82svh}}
+@media(max-width:390px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-inner">
+    <div class="eyebrow">a little something, made with love</div>
+    <h1 class="intro-title serif">for Ahmara,<br><i>with love.</i></h1>
+    <div class="intro-sub">a small celebration of the person you are.</div>
+    <button class="pill" id="openPresent">open your present&nbsp; ↗</button>
+  </div>
+</div>
+<main id="main" class="hidden">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">december 25, 2026 · a day for you</div>
+      <h1 class="serif">happy birthday,<br><i>my love.</i></h1>
+      <div class="dedication">to the lovely, one-of-a-kind Ahmara.</div>
+      <div class="date">twenty-five · twelve · twenty twenty-six</div>
+    </div>
+  </header>
+
+  <section id="little-things">
+    <div class="section-head">
+      <div class="eyebrow">a collection of little appreciations</div>
+      <h2 class="serif">Little things about you.</h2>
+      <p>tap each note. they're all yours.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="num">01 / A THOUGHT</span><div class="front">The way you are, effortlessly.</div><div class="back">There is something lovely about a person who doesn't have to announce their presence to be remembered. You have your own way of staying in a room, in a thought, in someone's day.</div><span class="hint">tap to unfold +</span></article>
+      <article class="card"><span class="num">02 / A WISH</span><div class="front">Your softest parts.</div><div class="back">I hope the world is gentle with the parts of you that you don't always show. I hope you never feel you have to make yourself smaller to be understood.</div><span class="hint">tap to unfold +</span></article>
+      <article class="card"><span class="num">03 / A REMINDER</span><div class="front">You are more than enough.</div><div class="back">On the days when you question yourself, I hope you remember that you don't need to earn your place here. You are already worthy of good things, simply because you are you.</div><span class="hint">tap to unfold +</span></article>
+      <article class="card"><span class="num">04 / AN ADMIRATION</span><div class="front">Your own kind of magic.</div><div class="back">Not the loud, sparkling kind. The quieter kind: the details that make you unmistakably yourself, the little habits, the opinions, the things you love, the way your mind works.</div><span class="hint">tap to unfold +</span></article>
+      <article class="card"><span class="num">05 / A HOPE</span><div class="front">More room to become.</div><div class="back">May this next chapter give you space to change your mind, try unfamiliar things, make mistakes, begin again, and become whoever you are still on your way to being.</div><span class="hint">tap to unfold +</span></article>
+      <article class="card"><span class="num">06 / ALWAYS</span><div class="front">Keep being Mara.</div><div class="back">Not a polished version. Not a version made easier for everyone else. Just you, in all your contradictions and little wonders. That is already something worth celebrating.</div><span class="hint">tap to unfold +</span></article>
+    </div>
+  </section>
+
+  <section class="letter-section">
+    <div class="section-head">
+      <div class="eyebrow">something i wanted you to have</div>
+      <h2 class="serif">A letter for you.</h2>
+      <p>there's no rush. open it when you're ready.</p>
+    </div>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="env-body"></div><div class="env-flap"></div><div class="env-front"></div><div class="seal">E</div>
+      </div>
+    </div>
+    <div class="eyebrow" style="text-align:center;margin-top:20px">click the envelope to open</div>
+    <article class="letter" id="letter">
+      <div class="salute">Dear Mara,</div>
+      <p>Today, the calendar gives us a reason to pause and celebrate you. And I think that is a rather beautiful thing: one whole day set aside to say that your existence matters, that the world is a little more interesting with you in it, and that being here, being exactly who you are, is worth making a fuss over.</p>
+      <p>I hope you know how much there is to appreciate in a person beyond the things that are immediately visible. There is the way a mind wanders, the things it chooses to keep close, the opinions it holds, the little details it notices when nobody else does. There are the songs that feel like they were made for a particular hour of the night, the stories that stay long after the last page, the jokes that only make sense to a certain kind of person. All those tiny, ordinary pieces make up someone extraordinary. I hope you never overlook your own.</p>
+      <p>I hope you keep finding things that make you feel awake. New places, unfamiliar streets, books with folded corners, music that makes the room feel different, conversations that accidentally last for hours. I hope curiosity keeps finding you. I hope you remain allowed to be a work in progress, to outgrow old versions of yourself without having to apologise for it, and to discover that there are still so many beautiful things you haven't met yet.</p>
+      <p>And when life gets a little too loud, I hope you find quiet that feels safe. I hope you have mornings that don't ask too much of you, evenings that settle gently, and people who listen without making you explain every little thing. I hope you are surrounded by kindness that doesn't come with conditions. You deserve the sort of happiness that feels calm in your chest, not just the kind that looks pretty from the outside.</p>
+      <p>For this new year of your life, I wish you courage for the things you have been putting off, patience for the things that take time, and enough tenderness to be on your own side. May you laugh until your cheeks hurt. May you take pictures you will love years from now. May you make memories in places you haven't even heard of yet. May you be surprised by how good life can still become.</p>
+      <p>Most of all, I hope you never lose the parts of yourself that make you Mara. Keep your peculiar little wonders. Keep the things that make you light up. Keep changing, keep growing, keep becoming. There is no deadline for figuring it all out, and there is no single right way to live a life that belongs to you.</p>
+      <p>Happy birthday, Ahmara. I hope twenty-five December treats you kindly, and I hope the year waiting on the other side is generous with you. The world gets another year with you in it. What a lovely thing that is.</p>
+      <div class="sign serif">With all my affection,<br><i>EJ</i></div>
+    </article>
+  </section>
+
+  <section class="last">
+    <div class="section-head">
+      <div class="eyebrow">one last thing</div>
+      <h2 class="serif">Make a little wish.</h2>
+      <p>close your eyes for a second. this one's for you.</p>
+    </div>
+    <div class="cake-area" id="cake">
+      <div class="candle"><span class="flame"></span></div>
+      <div class="candle"><span class="flame"></span></div>
+      <div class="candle"><span class="flame"></span></div>
+      <div class="cake"></div>
+    </div>
+    <button class="pill" id="blow">blow out the candles</button>
+    <div class="final-line serif" id="finalLine">if i could choose again,<br><i>i'd still choose you.</i></div>
+    <div class="eyebrow" style="margin-top:25px">happy birthday, mara. — ej</div>
+  </section>
+  <footer class="footer">made for Ahmara · 25.12.2026</footer>
+</main>
+<div id="spotify" aria-hidden="true"></div>
+<div class="music-note" id="musicNote">a song for you · tap ♪</div>
+<button class="music" id="musicBtn" aria-label="Play or pause music">♪</button>
+<script>
+const intro=document.getElementById('intro'), main=document.getElementById('main');
+document.getElementById('openPresent').addEventListener('click',()=>{intro.style.display='none';main.classList.remove('hidden');window.scrollTo(0,0)});
+document.querySelectorAll('.card').forEach(card=>card.addEventListener('click',()=>{card.classList.toggle('open');card.querySelector('.hint').textContent=card.classList.contains('open')?'tap to fold −':'tap to unfold +'}));
+const envelope=document.getElementById('envelope'), letter=document.getElementById('letter');
+function openLetter(){envelope.classList.add('opened');letter.classList.add('visible');setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),250)}
+envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+document.getElementById('blow').addEventListener('click',()=>{document.getElementById('cake').classList.add('blown');document.getElementById('blow').textContent='wish made ♡';document.getElementById('finalLine').innerHTML='may life be gentle<br><i>with you, always.</i>'});
+let playerReady=false,playing=false;
+function loadSpotify(){if(playerReady)return;playerReady=true;document.getElementById('spotify').innerHTML='<iframe title="Nothing’s Gonna Hurt You Baby by Cigarettes After Sex" style="width:1px;height:1px;border:0" src="https://open.spotify.com/embed/track/5RROFztQ7ua0p9ttJ0U8nv?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';document.getElementById('musicNote').textContent='song player · open spotify';}
+document.getElementById('musicBtn').addEventListener('click',()=>{loadSpotify();document.getElementById('musicNote').textContent='Cigarettes After Sex · Spotify';window.open('https://open.spotify.com/track/5RROFztQ7ua0p9ttJ0U8nv','_blank','noopener')});
+</script>
+</body>
+</html>
